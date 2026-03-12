@@ -1,0 +1,10 @@
+.app-container {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+
+  /* stretch to 100% viewport/browser height */
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

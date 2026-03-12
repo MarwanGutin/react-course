@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>React Basics</title>
+  <style>
+
+    body {
+      font-family: Arial;
+    }
+
+    button {
+      background-color: rgb(44, 111, 236);
+      color: white;
+      margin-top: 10px;
+      margin-right: 5px;
+      padding: 5px 5px;
+      border-radius: 5px;
+    }
+
+    .on-button {
+      background-color: rgb(25, 135, 84);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .off-button {
+      background-color: rgb(135, 25, 25);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    input {
+      border-radius: 10px;
+      margin-top: 10px;
+      width: 200px;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="js-container"></div>
+
+  <!-- Load React library -->
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+  <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+  <!-- load js compiler jsx -> js -->
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+  <!-- this secion is jsx -->
+  <script type="text/babel">
+
+    function LoginForm() {
+      const [isPasswordShown, setIsPasswordShown] = React.useState(false);
+
+      function switchPasswordShown() {
+        setIsPasswordShown(!isPasswordShown);
+      }
+
+      return (
+        <>
+          <div>
+            <input placeholder="Email" />
+          </div>
+          <div>
+            <input 
+              placeholder="Password" 
+              type={!isPasswordShown ? "password" : "text"}
+            />
+            <button onClick={switchPasswordShown}>{!isPasswordShown ? "Show" : "Hide"}</button>
+          </div>
+          <button>Login</button>
+          <button>Sign Up</button>
+        </>
+      )
+    }
+
+    function MyButton(){
+      const [isButtonOn, setIsButtonOn] = React.useState(true);
+      
+      function switchButtonOn() {
+        setIsButtonOn(!isButtonOn)
+      }
+
+      return (
+        <button
+          className={isButtonOn ? "on-button" : "off-button"}
+          onClick={switchButtonOn}
+        >
+          {isButtonOn ? "ON" : "OFF"}
+        </button>
+      )
+    }
+
+
+    function App() {
+      
+
+      
+
+
+      return (
+        <>
+          <p>Hello, welcome to my website</p>
+          <LoginForm/>
+          <MyButton/>
+        </>
+      );
+    }
+
+  
+
+    // turn <div class="js-container"></div> into the ReactDOM
+    const container = document.querySelector('.js-container');
+    const root = ReactDOM.createRoot(container);
+    root.render(<App />);
+    
+  </script>
+</body>
+
+</html>
