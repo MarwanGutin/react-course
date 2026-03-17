@@ -9,10 +9,15 @@ export function HomePage({ cart }) {
   const [products, setProducts] = useState([]);
 
   // empty array at end of useEffect to only run once when page loads
+  // async await better than promises
+
   useEffect(() => {
-    axios.get("/api/products").then((response) => {
+    const getHomeData = async () => {
+      const response = await axios.get("/api/products");
       setProducts(response.data);
-    });
+    };
+
+    getHomeData();
   }, []);
 
   // asyncrhonous code, then - promise runs once data fully loaded
